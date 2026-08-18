@@ -65,8 +65,6 @@
   --checkbox-color:         var(--en-green);
   --checkbox-color-hover:   var(--en-green-hover);
 
-  --titlebar-background:         var(--en-sidebar-bg);
-  --titlebar-background-focused: var(--en-sidebar-bg);
 
   --tab-text-color-focused-active:        var(--en-green);
   --tab-text-color-focused-active-current: var(--en-green);
@@ -189,32 +187,7 @@ body {
   color: var(--en-green);
 }
 
-/* ============================================================
-   TITLE BAR / TOP AREA — Evernote-style green strip
-   ============================================================ */
-.theme-light .titlebar {
-  background: #e0e0e0 !important;
-  color: #333 !important;
-}
-
-.theme-light .titlebar-text {
-  color: #333 !important;
-}
-
-.theme-light .titlebar-button {
-  color: #555 !important;
-}
-
-.theme-light .titlebar-button:hover {
-  color: #1a1a1a !important;
-  background: rgba(0,0,0,.08) !important;
-}
-
-/* Botão fechar — vermelho ao hover (comportamento Windows) */
-.theme-light .titlebar-button.mod-close:hover {
-  background-color: #c42b1c !important;
-  color: #ffffff !important;
-}
+/* TITLE BAR — usar estilo nativo do Obsidian */
 
 /* ============================================================
    NOTE HEADER (inline title)
@@ -1562,8 +1535,6 @@ body {
   --checkbox-color:         var(--en-green);
   --checkbox-color-hover:   var(--en-green-hover);
 
-  --titlebar-background:         var(--en-sidebar-bg);
-  --titlebar-background-focused: var(--en-sidebar-bg);
 
   --tab-text-color-focused-active:        var(--en-green);
   --tab-text-color-focused-active-current: var(--en-green);
@@ -1672,29 +1643,7 @@ body {
   color: var(--en-green);
 }
 
-/* ---------- TITLE BAR ---------- */
-.theme-dark .titlebar {
-  background: #2a2a2a !important;
-  color: #ccc !important;
-}
-
-.theme-dark .titlebar-text {
-  color: #ccc !important;
-}
-
-.theme-dark .titlebar-button {
-  color: #aaa !important;
-}
-
-.theme-dark .titlebar-button:hover {
-  color: #fff !important;
-  background: rgba(255,255,255,.15) !important;
-}
-
-.theme-dark .titlebar-button.mod-close:hover {
-  background-color: #c42b1c !important;
-  color: #ffffff !important;
-}
+/* TITLE BAR dark — usar estilo nativo */
 
 /* ---------- INLINE TITLE ---------- */
 .theme-dark .inline-title {
