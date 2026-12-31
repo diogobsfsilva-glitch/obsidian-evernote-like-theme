@@ -592,8 +592,7 @@ body .action-zone .markdown-preview-view .markdown-preview-sizer {
 }
 
 /* Coluna direita: altura máxima com scroll para o callout de agenda */
-.homepage .callout[data-callout="note"]:first-of-type .callout-content,
-.homepage .callout[data-callout="note"] .callout-content:has(.google-calendar) {
+.homepage .callout[data-callout="note"]:first-of-type .callout-content {
   max-height: 420px;
   overflow-y: auto;
 }
@@ -638,27 +637,29 @@ body .homepage .callout {
    ACTION ZONE — Dashboard de tarefas
    ============================================================ */
 
-/* === Grelha no sizer === */
-.action-zone .markdown-preview-sizer {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  grid-auto-flow: row dense;
-  gap: 14px 20px;
-  align-items: start;
+/* === Duas colunas: danger/warning/info à esquerda, tip/success à direita ===
+   Cada callout está dentro do seu próprio .el-div. O float permite posicioná-lo
+   sem o elemento pai ter de saber que tipo de callout contém.
+   Abaixo de 640px, (640px - 100%) * 999 fica positivo e cada um ocupa a largura toda. */
+.action-zone .markdown-preview-sizer { display: flow-root; }
+.action-zone .markdown-preview-sizer > :not(.el-div),
+.action-zone .markdown-preview-sizer > .el-div > * {
+  clear: both;
+  margin-bottom: 14px;
 }
-.action-zone .markdown-preview-sizer > * { grid-column: 1 / -1; }
-.action-zone .markdown-preview-sizer > *:has([data-callout="danger"])  { grid-column: 1; }
-.action-zone .markdown-preview-sizer > *:has([data-callout="warning"]) { grid-column: 1; }
-.action-zone .markdown-preview-sizer > *:has([data-callout="info"])    { grid-column: 1; }
-.action-zone .markdown-preview-sizer > *:has([data-callout="tip"])     { grid-column: 2; }
-.action-zone .markdown-preview-sizer > *:has([data-callout="success"]) { grid-column: 2; }
-
-/* === Posição dos callouts quando são filhos directos da grelha === */
-.action-zone .callout[data-callout="danger"],
-.action-zone .callout[data-callout="warning"],
-.action-zone .callout[data-callout="info"]    { grid-column: 1; align-self: start; }
-.action-zone .callout[data-callout="tip"],
-.action-zone .callout[data-callout="success"] { grid-column: 2; align-self: start; }
+.action-zone .markdown-preview-sizer > .el-div > .callout[data-callout="danger"],
+.action-zone .markdown-preview-sizer > .el-div > .callout[data-callout="warning"],
+.action-zone .markdown-preview-sizer > .el-div > .callout[data-callout="info"] {
+  float: left;
+  clear: left;
+  width: max(100% - 400px, min(100%, (640px - 100%) * 999));
+}
+.action-zone .markdown-preview-sizer > .el-div > .callout[data-callout="tip"],
+.action-zone .markdown-preview-sizer > .el-div > .callout[data-callout="success"] {
+  float: right;
+  clear: right;
+  width: min(100%, max(380px, (640px - 100%) * 999));
+}
 
 /* Cabeçalho da Action Zone */
 .az-header {
